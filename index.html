@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПРОЖАР — быстрая еда в Минске</title>
+<style>
+  :root {
+    --red: #8b1a10;
+    --red-dark: #4a0d08;
+    --fire: #ff7a1a;
+    --cream: #fff4e2;
+    --ink: #2a0d0a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Шапка с плавно движущимся градиентом */
+  header {
+    background: linear-gradient(160deg, var(--red-dark), var(--red) 50%, #c2410c, var(--red-dark));
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+    color: var(--cream);
+    padding: 72px 20px 64px;
+    text-align: center;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .logo {
+    font-size: clamp(56px, 14vw, 112px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .logo span {
+    color: var(--fire);
+    display: inline-block;
+    animation: flicker 2.4s ease-in-out infinite;
+  }
+  @keyframes flicker {
+    0%, 100% { text-shadow: 0 0 18px rgba(255, 122, 26, 0.5); transform: scale(1); }
+    25% { text-shadow: 0 0 30px rgba(255, 150, 60, 0.9); transform: scale(1.03) translateY(-2px); }
+    50% { text-shadow: 0 0 14px rgba(255, 122, 26, 0.4); transform: scale(0.99); }
+    75% { text-shadow: 0 0 28px rgba(255, 180, 80, 0.8); transform: scale(1.02) translateY(-1px); }
+  }
+
+  .tag {
+    margin-top: 16px;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    animation: fadeIn 1.2s ease both;
+    animation-delay: 0.6s;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8px 20px 48px;
+  }
+
+  /* Появление секций при загрузке */
+  section {
+    margin-top: 48px;
+    animation: fadeUp 0.7s ease both;
+  }
+  section:nth-child(1) { animation-delay: 0.1s; }
+  section:nth-child(2) { animation-delay: 0.25s; }
+  section:nth-child(3) { animation-delay: 0.4s; }
+  section:nth-child(4) { animation-delay: 0.55s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 0.85; }
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  h2::before {
+    content: "";
+    width: 6px;
+    height: 26px;
+    background: var(--fire);
+    border-radius: 3px;
+    animation: growBar 0.6s ease both;
+    animation-delay: 0.3s;
+    transform-origin: top;
+  }
+  @keyframes growBar {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  .note { font-size: 13px; opacity: 0.6; margin: -10px 0 14px; }
+
+  ul { list-style: none; display: grid; gap: 10px; }
+
+  /* Карточки позиций: появляются по очереди */
+  li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(74, 13, 8, 0.08);
+    border-left: 4px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: slideIn 0.5s ease both;
+  }
+  li:nth-child(1) { animation-delay: 0.2s; }
+  li:nth-child(2) { animation-delay: 0.25s; }
+  li:nth-child(3) { animation-delay: 0.3s; }
+  li:nth-child(4) { animation-delay: 0.35s; }
+  li:nth-child(5) { animation-delay: 0.4s; }
+  li:nth-child(6) { animation-delay: 0.45s; }
+  li:nth-child(7) { animation-delay: 0.5s; }
+  li:nth-child(8) { animation-delay: 0.55s; }
+  li:nth-child(9) { animation-delay: 0.6s; }
+  li:nth-child(10) { animation-delay: 0.65s; }
+  li:nth-child(n+11) { animation-delay: 0.7s; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  li:hover {
+    transform: translateX(6px);
+    border-left-color: var(--fire);
+    box-shadow: 0 6px 18px rgba(74, 13, 8, 0.16);
+    z-index: 2;
+  }
+
+  /* Подсказка с весом и ценой при наведении */
+  li[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translate(-50%, 6px);
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  li[data-tip]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translate(-50%, 6px);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  li[data-tip]:hover::after,
+  li[data-tip]:hover::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .name { font-weight: 600; }
+  .sub { font-size: 13px; opacity: 0.6; }
+  .opts { display: flex; gap: 14px; font-size: 14px; }
+  .opts span { white-space: nowrap; opacity: 0.8; }
+  .opts b, .price {
+    color: var(--red);
+    font-weight: 800;
+    white-space: nowrap;
+    font-size: 16px;
+  }
+
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 44px 20px;
+    text-align: center;
+  }
+  footer .logo { font-size: 44px; }
+  footer .label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-top: 20px;
+  }
+  footer .val { font-size: 17px; margin-top: 4px; }
+  footer a {
+    color: var(--fire);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  footer a:hover { color: #ffb070; }
+
+  @media (max-width: 480px) {
+    .opts { width: 100%; justify-content: flex-end; }
+  }
+
+  /* Для тех, кто отключил анимации в системе */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ПРО<span>ЖАР</span></div>
+  <div class="tag">Быстрая еда на огне</div>
+</header>
+
+<main>
+
+  <section>
+    <h2>Шаурма</h2>
+    <p class="note">Вес указан для каждой порции</p>
+    <ul>
+      <li data-tip="350 г - 14 Br · 500 г — 16 Br"><span class="name">Американская</span><div class="opts"><span>350 г <b>14 Br</b></span><span>500 г <b>16 Br</b></span></div></li>
+      <li data-tip="350 г — 14 Br · 500 г — 16 Br"><span class="name">Биф</span><div class="opts"><span>350 г <b>14 Br</b></span><span>500 г <b>16 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Греческая</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Мужская</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+      <li data-tip="350 г — 18 Br · 500 г — 20 Br"><span class="name">Норвежская</span><div class="opts"><span>350 г <b>18 Br</b></span><span>500 г <b>20 Br</b></span></div></li>
+      <li data-tip="350 г — 18 Br · 500 г — 20 Br"><span class="name">Терияки с креветками</span><div class="opts"><span>350 г <b>18 Br</b></span><span>500 г <b>20 Br</b></span></div></li>
+      <li data-tip="350 г — 10 Br · 500 г — 12 Br"><span class="name">Классическая</span><div class="opts"><span>350 г <b>10 Br</b></span><span>500 г <b>12 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Мак Дак</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Грибная</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Кавказская</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+      <li data-tip="350 г — 11 Br · 500 г — 13 Br"><span class="name">Фалафель</span><div class="opts"><span>350 г <b>11 Br</b></span><span>500 г <b>13 Br</b></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Хот-доги</h2>
+    <ul>
+      <li data-tip="10 Br"><span class="name">BAD HUNTER</span><span class="price">10 Br</span></li>
+      <li data-tip="10 Br"><span class="name">FREE STYLE</span><span class="price">10 Br</span></li>
+      <li data-tip="10 Br"><span class="name">А-ля жульен</span><span class="price">10 Br</span></li>
+      <li data-tip="10 Br"><span class="name">Американский дог</span><span class="price">10 Br</span></li>
+      <li data-tip="10 Br"><span class="name">Апокалипсис</span><span class="price">10 Br</span></li>
+      <li data-tip="10 Br"><span class="name">Барбекю</span><span class="price">10 Br</span></li>
+      <li data-tip="12 Br"><span class="name">Биф</span><span class="price">12 Br</span></li>
+      <li data-tip="10 Br"><span class="name">Паприка</span><span class="price">10 Br</span></li>
+      <li data-tip="15 Br"><span class="name">ПРО.NEMO</span><span class="price">15 Br</span></li>
+      <li data-tip="12 Br"><span class="name">ПРО.ЖОР</span><span class="price">12 Br</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Боксы</h2>
+    <ul>
+      <li data-tip="300 г — 10 Br"><div><div class="name">Классический</div><div class="sub">300 г</div></div><span class="price">10 Br</span></li>
+      <li data-tip="350 г — 10 Br"><div><div class="name">Мак Дак</div><div class="sub">350 г</div></div><span class="price">10 Br</span></li>
+      <li data-tip="350 г — 12 Br"><div><div class="name">Мужской</div><div class="sub">350 г</div></div><span class="price">12 Br</span></li>
+      <li data-tip="300 г — 10 Br"><div><div class="name">Овощной</div><div class="sub">300 г</div></div><span class="price">10 Br</span></li>
+      <li data-tip="350 г — 12 Br"><div><div class="name">Острый</div><div class="sub">350 г</div></div><span class="price">12 Br</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Фритюр</h2>
+    <ul>
+      <li data-tip="120 г — 7 Br"><div><div class="name">Картофель фри</div><div class="sub">120 г</div></div><span class="price">7 Br</span></li>
+      <li data-tip="120 г — 9 Br"><div><div class="name">Фри батат</div><div class="sub">120 г</div></div><span class="price">9 Br</span></li>
+      <li data-tip="120 г — 8 Br"><div><div class="name">Дольки картофельные</div><div class="sub">120 г</div></div><span class="price">8 Br</span></li>
+      <li data-tip="6 шт. — 14 Br"><div><div class="name">Креветки в панировке</div><div class="sub">6 шт.</div></div><span class="price">14 Br</span></li>
+      <li data-tip="12 шт. — 26 Br"><div><div class="name">Креветки в панировке</div><div class="sub">12 шт.</div></div><span class="price">26 Br</span></li>
+      <li data-tip="9 шт. — 7 Br"><div><div class="name">Луковые кольца</div><div class="sub">9 шт.</div></div><span class="price">7 Br</span></li>
+      <li data-tip="4 шт. — 12 Br"><div><div class="name">Стрипсы с соусом</div><div class="sub">4 шт.</div></div><span class="price">12 Br</span></li>
+      <li data-tip="6 шт. — 7 Br"><div><div class="name">Наггетсы</div><div class="sub">6 шт.</div></div><span class="price">7 Br</span></li>
+      <li data-tip="9 шт. — 9 Br"><div><div class="name">Наггетсы</div><div class="sub">9 шт.</div></div><span class="price">9 Br</span></li>
+      <li data-tip="5 шт. — 9 Br"><div><div class="name">Сырные палочки</div><div class="sub">5 шт.</div></div><span class="price">9 Br</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="logo">ПРО<span>ЖАР</span></div>
+  <div class="label">Адрес</div>
+  <div class="val">Минск, Интернациональная улица, 7</div>
+  <div class="label">Телефон</div>
+  <div class="val"><a href="tel:+375296579988">+375 29 657-99-88</a></div>
+  <div class="label">Часы работы</div>
+  <div class="val">Ежедневно, 10:00–23:00</div>
+</footer>
+
+</body>
+</html>
